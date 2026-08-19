@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#183526">
+<meta name="description" content="Lone Star Home & Garden — landscaping, garden center and greenhouse in Hereford, Texas.">
+<title>Lone Star Home & Garden | Hereford, Texas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--forest:#183526;
+--forest2:#234a36;
+--sage:#728267;
+--cream:#f4f0e7;
+--paper:#faf8f2;
+--sand:#dfd5c0;
+--terracotta:#a9573c;
+--gold:#c6a35b;
+--ink:#1b211c;
+--muted:#697168;
+--line:rgba(24,53,38,.14);
+--white:#fffdf8;
+--max:1240px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{width:100%;display:block;object-fit:cover}
+button{font:inherit}
+.container{width:min(calc(100% - 40px),var(--max));margin:auto}
+
+h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.03;letter-spacing:-.045em}
+h2{font-size:clamp(3rem,6vw,5.8rem)}
+.eyebrow{
+display:inline-flex;
+align-items:center;
+gap:10px;
+font-size:.68rem;
+font-weight:700;
+letter-spacing:.2em;
+text-transform:uppercase;
+color:var(--terracotta)
+}
+.eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+min-height:52px;
+padding:0 24px;
+border-radius:3px;
+font-size:.7rem;
+font-weight:700;
+letter-spacing:.12em;
+text-transform:uppercase;
+transition:.25s ease
+}
+.btn-green{background:var(--forest);color:white}
+.btn-green:hover{background:var(--forest2);transform:translateY(-3px);box-shadow:0 12px 30px rgba(24,53,38,.22)}
+.btn-light{background:var(--white);color:var(--forest)}
+.btn-light:hover{transform:translateY(-3px)}
+.btn-outline{border:1px solid rgba(24,53,38,.3)}
+.btn-outline:hover{background:var(--forest);color:white}
+
+header{
+position:absolute;
+top:0;
+left:0;
+right:0;
+z-index:10;
+padding:24px 0;
+color:white
+}
+.nav{
+width:min(calc(100% - 40px),1380px);
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:30px
+}
+.logo{
+display:flex;
+align-items:center;
+gap:13px;
+font-family:"Playfair Display",serif;
+font-size:1.45rem;
+font-weight:800;
+letter-spacing:-.04em
+}
+.logo-mark{
+width:43px;height:43px;border:1px solid rgba(255,255,255,.7);
+border-radius:50%;display:grid;place-items:center;font-size:1rem
+}
+.nav-links{display:flex;gap:32px;font-size:.69rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.nav-links a{opacity:.85;transition:.2s}
+.nav-links a:hover{opacity:1;color:#e8d6a8}
+.nav-estimate{
+background:white;color:var(--forest);
+padding:13px 19px;border-radius:3px;
+font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em
+}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:1.7rem}
+
+.hero{
+min-height:850px;
+height:94vh;
+position:relative;
+display:flex;
+align-items:flex-end;
+overflow:hidden;
+color:white;
+background:var(--forest)
+}
+.hero-img{
+position:absolute;inset:0;
+background:
+linear-gradient(90deg,rgba(12,29,20,.86),rgba(12,29,20,.44) 55%,rgba(12,29,20,.18)),
+linear-gradient(0deg,rgba(10,20,14,.75),transparent 65%),
+url("https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=2200&q=90") center/cover;
+transform:scale(1.02)
+}
+.hero-content{
+position:relative;
+z-index:2;
+width:min(calc(100% - 40px),var(--max));
+margin:0 auto 80px
+}
+.hero-copy{max-width:820px}
+.hero .eyebrow{color:#e5c577;margin-bottom:22px}
+.hero h1{font-size:clamp(4rem,9vw,8.5rem);max-width:900px}
+.hero h1 em{font-style:normal;color:#d7b76b}
+.hero p{
+max-width:570px;
+margin-top:25px;
+font-size:1.05rem;
+color:rgba(255,255,255,.78)
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-meta{
+display:flex;
+flex-wrap:wrap;
+gap:25px;
+margin-top:42px;
+font-size:.7rem;
+letter-spacing:.1em;
+text-transform:uppercase;
+color:rgba(255,255,255,.72)
+}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+.hero-meta span:before{content:"";width:6px;height:6px;background:#dfbd68;border-radius:50%}
+
+.intro{padding:145px 0}
+.intro-grid{
+display:grid;
+grid-template-columns:.85fr 1.15fr;
+gap:100px;
+align-items:center
+}
+.intro-image{position:relative}
+.intro-image img{height:610px}
+.photo-card{
+position:absolute;
+right:-35px;
+bottom:-35px;
+background:var(--forest);
+color:white;
+padding:30px;
+width:190px
+}
+.photo-card strong{font-family:"Playfair Display",serif;font-size:2.2rem;display:block}
+.photo-card span{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:#d7c98f}
+.intro-copy h2{margin:18px 0 28px}
+.intro-copy h2 em{font-style:normal;color:var(--terracotta)}
+.intro-copy p{max-width:600px;color:var(--muted);font-size:1rem}
+.intro-copy p+p{margin-top:18px}
+.signature{font-family:"Playfair Display",serif;font-style:italic;font-size:1.5rem;margin-top:32px;color:var(--forest)}
+
+.services{
+background:var(--cream);
+padding:125px 0
+}
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:40px;
+margin-bottom:55px
+}
+.section-head h2{margin-top:15px}
+.section-head p{max-width:400px;color:var(--muted)}
+.service-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px
+}
+.service{
+background:var(--paper);
+min-height:330px;
+padding:34px;
+position:relative;
+border:1px solid var(--line);
+transition:.3s
+}
+.service:hover{transform:translateY(-7px);box-shadow:0 22px 50px rgba(24,53,38,.1)}
+.service-number{
+font-family:"Playfair Display",serif;
+font-size:1rem;color:var(--terracotta)
+}
+.service h3{font-size:2.15rem;margin:55px 0 13px}
+.service p{font-size:.84rem;color:var(--muted);max-width:330px}
+.service-arrow{
+position:absolute;
+right:28px;bottom:28px;
+font-size:1.3rem;color:var(--forest)
+}
+
+.landscape{
+background:var(--forest);
+color:white;
+padding:135px 0;
+overflow:hidden
+}
+.land-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:80px;
+align-items:center
+}
+.land-copy h2{margin:17px 0 24px}
+.land-copy h2 em{font-style:normal;color:#d7b76b}
+.land-copy p{color:rgba(255,255,255,.66);max-width:500px}
+.land-list{
+list-style:none;
+display:grid;
+gap:12px;
+margin:30px 0
+}
+.land-list li{font-size:.85rem;display:flex;gap:12px;align-items:center}
+.land-list li:before{content:"✦";color:#d7b76b}
+.land-image{position:relative}
+.land-image img{height:650px}
+.land-tag{
+position:absolute;
+left:-35px;
+bottom:35px;
+background:var(--terracotta);
+padding:25px 30px;
+font-family:"Playfair Display",serif;
+font-size:1.3rem
+}
+
+.garden{padding:135px 0}
+.garden-grid{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+background:#e6dfd1
+}
+.garden-image img{height:620px}
+.garden-copy{
+padding:70px;
+display:flex;
+justify-content:center;
+flex-direction:column
+}
+.garden-copy h2{margin:16px 0 24px}
+.garden-copy h2 em{font-style:normal;color:var(--terracotta)}
+.garden-copy p{color:var(--muted);max-width:470px}
+.garden-points{list-style:none;margin:30px 0;display:grid;gap:11px}
+.garden-points li{font-size:.84rem;font-weight:600}
+.garden-points li:before{content:"✓";color:var(--terracotta);margin-right:10px}
+
+.gallery{padding:130px 0;background:#f8f5ed}
+.gallery-head{text-align:center;max-width:700px;margin:auto}
+.gallery-head h2{margin:15px 0}
+.gallery-head p{color:var(--muted)}
+.gallery-grid{
+margin-top:55px;
+display:grid;
+grid-template-columns:1.25fr .75fr .75fr;
+grid-template-rows:300px 300px;
+gap:12px
+}
+.gallery-item{overflow:hidden;position:relative}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item img{height:100%;transition:.6s}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-label{
+position:absolute;
+left:20px;bottom:18px;
+background:rgba(255,253,248,.92);
+padding:9px 13px;
+font-size:.63rem;
+font-weight:700;
+letter-spacing:.1em;
+text-transform:uppercase
+}
+
+.why{
+padding:130px 0
+}
+.why-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:90px;
+align-items:center
+}
+.why-copy h2{margin:17px 0 24px}
+.why-copy p{color:var(--muted);max-width:510px}
+.reasons{display:grid;gap:1px;background:var(--line);margin-top:30px}
+.reason{
+background:var(--paper);
+padding:22px;
+display:flex;
+gap:20px
+}
+.reason strong{
+font-family:"Playfair Display",serif;
+font-size:1.4rem;color:var(--terracotta)
+}
+.reason h3{font-size:1.15rem;letter-spacing:0}
+.reason p{font-size:.78rem;color:var(--muted);margin-top:3px}
+.why-image img{height:620px}
+
+.cta{
+padding:0 0 130px
+}
+.cta-box{
+min-height:500px;
+position:relative;
+display:flex;
+align-items:center;
+overflow:hidden;
+color:white
+}
+.cta-bg{
+position:absolute;inset:0;
+background:
+linear-gradient(90deg,rgba(18,42,28,.92),rgba(18,42,28,.45)),
+url("https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1800&q=88") center/cover
+}
+.cta-content{position:relative;padding:70px;max-width:760px}
+.cta-content h2{margin:15px 0 20px}
+.cta-content h2 em{font-style:normal;color:#e0bf70}
+.cta-content p{color:rgba(255,255,255,.72);max-width:500px}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+
+.location{
+padding:0 0 130px
+}
+.location-grid{
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+background:var(--ink);
+color:white
+}
+.location-copy{padding:65px}
+.location-copy h2{margin:15px 0 25px}
+.address{font-style:normal;color:rgba(255,255,255,.65);line-height:1.9}
+.hours{margin-top:35px;border-top:1px solid rgba(255,255,255,.13);padding-top:25px}
+.hours h4{
+font-family:"DM Sans",sans-serif;
+font-size:.67rem;
+letter-spacing:.15em;
+text-transform:uppercase;
+margin-bottom:12px
+}
+.hour{
+display:flex;
+justify-content:space-between;
+padding:7px 0;
+border-bottom:1px solid rgba(255,255,255,.07);
+font-size:.78rem;
+color:rgba(255,255,255,.65)
+}
+.hour strong{color:white}
+.map{
+min-height:650px;
+position:relative;
+overflow:hidden;
+background:
+linear-gradient(rgba(231,226,211,.82),rgba(231,226,211,.82)),
+repeating-linear-gradient(45deg,#d2c9b6 0,#d2c9b6 2px,transparent 2px,transparent 27px)
+}
+.road{
+position:absolute;
+width:130%;
+height:80px;
+left:-15%;
+top:42%;
+background:#fffaf0;
+transform:rotate(-17deg);
+box-shadow:0 0 0 2px #d0c7b4
+}
+.road.two{
+top:60%;
+height:55px;
+transform:rotate(31deg);
+background:#e6dfce
+}
+.pin{
+position:absolute;
+left:50%;top:50%;
+width:70px;height:70px;
+background:var(--terracotta);
+border-radius:50% 50% 50% 0;
+transform:translate(-50%,-50%) rotate(-45deg);
+box-shadow:0 18px 35px rgba(0,0,0,.18)
+}
+.pin:after{
+content:"";
+position:absolute;
+width:23px;height:23px;
+background:white;border-radius:50%;
+left:23px;top:23px
+}
+.map-label{
+position:absolute;
+left:50%;
+top:calc(50% + 65px);
+transform:translateX(-50%);
+background:white;
+padding:11px 17px;
+font-size:.7rem;
+font-weight:700;
+white-space:nowrap;
+box-shadow:0 10px 25px rgba(0,0,0,.12)
+}
+
+footer{
+background:#101b14;
+color:white;
+padding:75px 0 30px
+}
+.footer-grid{
+display:grid;
+grid-template-columns:1.3fr .7fr .7fr .9fr;
+gap:50px;
+padding-bottom:60px
+}
+.footer-brand p{color:rgba(255,255,255,.48);max-width:330px;font-size:.82rem;margin-top:20px}
+.footer-col h4{
+font-family:"DM Sans",sans-serif;
+font-size:.66rem;
+letter-spacing:.15em;
+text-transform:uppercase;
+color:#d5b86d;
+margin-bottom:18px
+}
+.footer-col a{
+display:block;
+color:rgba(255,255,255,.55);
+font-size:.8rem;
+margin:8px 0;
+transition:.2s
+}
+.footer-col a:hover{color:white}
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,.1);
+padding-top:24px;
+display:flex;
+justify-content:space-between;
+color:rgba(255,255,255,.38);
+font-size:.68rem
+}
+
+.mobile-bar{display:none}
+
+.reveal{opacity:0;transform:translateY(25px);transition:.75s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:1000px){
+.nav-links{display:none}
+.menu-toggle{display:block}
+.nav-estimate{display:none}
+.intro-grid,.land-grid,.why-grid{grid-template-columns:1fr;gap:55px}
+.service-grid{grid-template-columns:1fr 1fr}
+.garden-grid,.location-grid{grid-template-columns:1fr}
+.garden-image img{height:450px}
+.map{min-height:450px}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:700px){
+.container{width:calc(100% - 28px)}
+header{padding:17px 0}
+.nav{width:calc(100% - 28px)}
+.hero{min-height:760px;height:91vh}
+.hero-content{width:calc(100% - 28px);margin-bottom:75px}
+.hero h1{font-size:clamp(3.7rem,17vw,6rem)}
+.hero p{font-size:.9rem}
+.hero-meta{flex-direction:column;gap:10px;margin-top:28px}
+.intro,.services,.landscape,.garden,.gallery,.why{padding:90px 0}
+.cta{padding-bottom:90px}
+.location{padding-bottom:90px}
+.intro-image img,.why-image img{height:430px}
+.photo-card{right:-5px;bottom:-20px;width:155px;padding:22px}
+.photo-card strong{font-size:1.8rem}
+.section-head{display:block;margin-bottom:40px}
+.section-head p{margin-top:18px}
+.service-grid{grid-template-columns:1fr}
+.service{min-height:280px}
+.service h3{margin-top:40px}
+.land-image img{height:430px}
+.land-tag{left:-5px;bottom:20px}
+.garden-copy{padding:50px 28px}
+.gallery-grid{
+grid-template-columns:1fr 1fr;
+grid-template-rows:220px 220px 220px
+}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item:nth-child(4){grid-column:span 2}
+.cta-box{min-height:540px}
+.cta-content{padding:35px 25px}
+.location-copy{padding:50px 28px}
+.map{min-height:390px}
+.footer-grid{grid-template-columns:1fr;gap:32px}
+.footer-bottom{flex-direction:column;gap:8px}
+.mobile-bar{
+position:fixed;
+display:grid;
+grid-template-columns:1.25fr 1fr;
+bottom:0;left:0;right:0;
+z-index:100;
+background:white;
+box-shadow:0 -10px 30px rgba(0,0,0,.14)
+}
+.mobile-bar a{
+min-height:62px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:.66rem;
+font-weight:800;
+letter-spacing:.08em;
+text-transform:uppercase
+}
+.mobile-bar a:first-child{background:var(--forest);color:white}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+<a class="logo" href="#">
+<span class="logo-mark">LS</span>
+Lone Star Home & Garden
+</a>
+
+<nav class="nav-links">
+<a href="#services">Services</a>
+<a href="#garden">Garden Center</a>
+<a href="#projects">Projects</a>
+<a href="#about">About</a>
+<a href="#location">Visit</a>
+</nav>
+
+<a class="nav-estimate" href="tel:+18063647997">Call Us</a>
+<button class="menu-toggle" aria-label="Menu">☰</button>
+</div>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="hero-img"></div>
+
+<div class="hero-content">
+<div class="hero-copy reveal">
+<div class="eyebrow">Hereford, Texas · Since 1996</div>
+
+<h1>
+Grow something<br>
+<em>beautiful.</em>
+</h1>
+
+<p>
+From thoughtful landscape construction to plants, turf and
+garden essentials, Lone Star Home & Garden helps turn
+ordinary outdoor spaces into places worth enjoying.
+</p>
+
+<div class="hero-actions">
+<a class="btn btn-green" href="tel:+18063647997">Get a Free Estimate →</a>
+<a class="btn btn-light" href="#services">Explore Services</a>
+</div>
+
+<div class="hero-meta">
+<span>1302 W Park Ave</span>
+<span>Landscape & Garden</span>
+<span>Hereford, TX</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="intro" id="about">
+<div class="container intro-grid">
+
+<div class="intro-image reveal">
+<img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1200&q=88" alt="Beautiful landscaped yard">
+<div class="photo-card">
+<strong>Local.</strong>
+<span>Built for West Texas.</span>
+</div>
+</div>
+
+<div class="intro-copy reveal">
+<div class="eyebrow">Lone Star Home & Garden</div>
+
+<h2>
+Your yard deserves<br>
+<em>more than ordinary.</em>
+</h2>
+
+<p>
+A great outdoor space changes the way you experience your home.
+Lone Star Home & Garden brings together landscaping, turf,
+maintenance and garden expertise under one roof.
+</p>
+
+<p>
+Whether you're starting with a blank canvas or giving an existing
+yard a fresh direction, the goal is simple: create an outdoor space
+that looks right, works right and lasts.
+</p>
+
+<div class="signature">Made for the Texas outdoors.</div>
+</div>
+
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="container">
+
+<div class="section-head reveal">
+<div>
+<div class="eyebrow">What we do</div>
+<h2>Built outside.</h2>
+</div>
+<p>
+From design and construction to maintenance and turf,
+bring your entire outdoor project to one local team.
+</p>
+</div>
+
+<div class="service-grid">
+
+<article class="service reveal">
+<span class="service-number">01</span>
+<h3>Landscape Design</h3>
+<p>Plan a thoughtful outdoor environment around your home, lifestyle and property.</p>
+<span class="service-arrow">↗</span>
+</article>
+
+<article class="service reveal">
+<span class="service-number">02</span>
+<h3>Construction</h3>
+<p>Turn the plan into a finished landscape with quality outdoor construction.</p>
+<span class="service-arrow">↗</span>
+</article>
+
+<article class="service reveal">
+<span class="service-number">03</span>
+<h3>Turf & Lawn</h3>
+<p>Create a healthier, cleaner-looking lawn with the right turf and care.</p>
+<span class="service-arrow">↗</span>
+</article>
+
+<article class="service reveal">
+<span class="service-number">04</span>
+<h3>Maintenance</h3>
+<p>Keep your landscape looking its best throughout the seasons.</p>
+<span class="service-arrow">↗</span>
+</article>
+
+<article class="service reveal">
+<span class="service-number">05</span>
+<h3>Garden Center</h3>
+<p>Find plants and garden essentials to bring more life to your outdoor space.</p>
+<span class="service-arrow">↗</span>
+</article>
+
+<article class="service reveal">
+<span class="service-number">06</span>
+<h3>Greenhouse</h3>
+<p>Explore seasonal plants and greenery for projects big and small.</p>
+<span class="service-arrow">↗</span>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="landscape">
+<div class="container land-grid">
+
+<div class="land-copy reveal">
+<div class="eyebrow" style="color:#d8bd72">Landscape construction</div>
+
+<h2>
+Make outside<br>
+<em>your favorite room.</em>
+</h2>
+
+<p>
+Good landscaping isn't just about adding plants. It's about creating
+a space with structure, texture and purpose—somewhere you actually
+want to spend time.
+</p>
+
+<ul class="land-list">
+<li>Thoughtful outdoor layouts</li>
+<li>Landscape construction</li>
+<li>Turf and lawn solutions</li>
+<li>Long-term maintenance</li>
+</ul>
+
+<a class="btn btn-light" href="tel:+18063647997">Talk About Your Project</a>
+</div>
+
+<div class="land-image reveal">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1300&q=88" alt="Premium landscaped outdoor living space">
+<div class="land-tag">Designed for living.</div>
+</div>
+
+</div>
+</section>
+
+<section class="garden" id="garden">
+<div class="container garden-grid">
+
+<div class="garden-image reveal">
+<img src="https://images.unsplash.com/photo-1599685315640-1e7c9f2c6f72?auto=format&fit=crop&w=1300&q=88" alt="Plants at a garden center">
+</div>
+
+<div class="garden-copy reveal">
+<div class="eyebrow">Garden center · Greenhouse</div>
+
+<h2>
+Bring a little<br>
+<em>green home.</em>
+</h2>
+
+<p>
+Whether you're planting one new flower bed or refreshing the whole
+yard, the garden center is a place to find inspiration and start
+something new.
+</p>
+
+<ul class="garden-points">
+<li>Plants & greenery</li>
+<li>Seasonal garden selections</li>
+<li>Lawn & landscape essentials</li>
+<li>Greenhouse selections</li>
+</ul>
+
+<a class="btn btn-outline" href="tel:+18063647997">Visit Lone Star</a>
+</div>
+
+</div>
+</section>
+
+<section class="gallery" id="projects">
+<div class="container">
+
+<div class="gallery-head reveal">
+<div class="eyebrow">Outdoor inspiration</div>
+<h2>Imagine what's possible.</h2>
+<p>
+A little inspiration can completely change the way you see your yard.
+Explore a few of the spaces that capture the Lone Star approach.
+</p>
+</div>
+
+<div class="gallery-grid">
+
+<div class="gallery-item reveal">
+<img src="https://images.unsplash.com/photo-1558521958-0a228e77e984?auto=format&fit=crop&w=1300&q=88" alt="Green landscaped backyard">
+<div class="gallery-label">Landscape</div>
+</div>
+
+<div class="gallery-item reveal">
+<img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=88" alt="Garden plants">
+<div class="gallery-label">Garden</div>
+</div>
+
+<div class="gallery-item reveal">
+<img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=900&q=88" alt="Outdoor garden">
+<div class="gallery-label">Outdoor Living</div>
+</div>
+
+<div class="gallery-item reveal">
+<img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=88" alt="Garden landscaping">
+<div class="gallery-label">Greenery</div>
+</div>
+
+<div class="gallery-item reveal">
+<img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=900&q=88" alt="Landscaped property">
+<div class="gallery-label">Landscape Design</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="why" id="why">
+<div class="container why-grid">
+
+<div class="why-copy reveal">
+<div class="eyebrow">Why Lone Star</div>
+<h2>
+Local knowledge.<br>
+<em>Real results.</em>
+</h2>
+
+<p>
+Your outdoor space has to work in the real world. That's why local
+experience matters. Lone Star Home & Garden has served the Hereford
+area for years with a focus on landscaping, turf and garden solutions.
+</p>
+
+<div class="reasons">
+
+<div class="reason">
+<strong>01</strong>
+<div>
+<h3>Locally operated</h3>
+<p>A local business serving the Hereford community.</p>
+</div>
+</div>
+
+<div class="reason">
+<strong>02</strong>
+<div>
+<h3>Multiple solutions</h3>
+<p>Landscape, turf, maintenance and garden needs in one place.</p>
+</div>
+</div>
+
+<div class="reason">
+<strong>03</strong>
+<div>
+<h3>Made for West Texas</h3>
+<p>Outdoor spaces designed around the local environment.</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="why-image reveal">
+<img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1200&q=88" alt="Lush residential landscaping">
+</div>
+
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+<div class="cta-box reveal">
+<div class="cta-bg"></div>
+
+<div class="cta-content">
+<div class="eyebrow" style="color:#e0c071">Your next project</div>
+
+<h2>
+Let's make your yard<br>
+<em>something special.</em>
+</h2>
+
+<p>
+Have a landscape project in mind? Talk with Lone Star Home & Garden
+and start turning the idea into a plan.
+</p>
+
+<div class="cta-actions">
+<a class="btn btn-light" href="tel:+18063647997">Call (806) 364-7997</a>
+<a class="btn btn-green" href="#location">Visit Us</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="location" id="location">
+<div class="container location-grid">
+
+<div class="location-copy reveal">
+<div class="eyebrow" style="color:#d9bc70">Come see us</div>
+
+<h2>Visit<br>Lone Star.</h2>
+
+<address class="address">
+1302 W Park Ave<br>
+Hereford, TX 79045
+</address>
+
+<div style="margin-top:25px">
+<a class="btn btn-green" href="tel:+18063647997">Call Us</a>
+</div>
+
+<div class="hours">
+<h4>Hours</h4>
+
+<div class="hour"><span>Monday</span><strong>9:00 AM – 5:30 PM</strong></div>
+<div class="hour"><span>Tuesday</span><strong>9:00 AM – 5:30 PM</strong></div>
+<div class="hour"><span>Wednesday</span><strong>9:00 AM – 5:30 PM</strong></div>
+<div class="hour"><span>Thursday</span><strong>9:00 AM – 5:30 PM</strong></div>
+<div class="hour"><span>Friday</span><strong>9:00 AM – 5:30 PM</strong></div>
+<div class="hour"><span>Saturday</span><strong>9:00 AM – 12:00 PM</strong></div>
+<div class="hour"><span>Sunday</span><strong>Closed</strong></div>
+</div>
+</div>
+
+<div class="map reveal">
+<div class="road"></div>
+<div class="road two"></div>
+<div class="pin"></div>
+<div class="map-label">Lone Star Home & Garden · Hereford, TX</div>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-brand">
+<a class="logo" href="#">
+<span class="logo-mark">LS</span>
+Lone Star Home & Garden
+</a>
+<p>
+Landscaping, garden center and greenhouse services
+for Hereford and the surrounding area.
+</p>
+</div>
+
+<div class="footer-col">
+<h4>Explore</h4>
+<a href="#services">Services</a>
+<a href="#garden">Garden Center</a>
+<a href="#projects">Projects</a>
+<a href="#about">About</a>
+</div>
+
+<div class="footer-col">
+<h4>Services</h4>
+<a href="#services">Landscape Design</a>
+<a href="#services">Construction</a>
+<a href="#services">Turf & Lawn</a>
+<a href="#services">Maintenance</a>
+</div>
+
+<div class="footer-col">
+<h4>Contact</h4>
+<a href="tel:+18063647997">(806) 364-7997</a>
+<a href="#location">1302 W Park Ave</a>
+<a href="#location">Hereford, TX 79045</a>
+<a href="#location">Get Directions</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<span>© <span id="year"></span> Lone Star Home & Garden</span>
+<span>Hereford, Texas</span>
+</div>
+
+</div>
+</footer>
+
+<div class="mobile-bar">
+<a href="tel:+18063647997">Call Lone Star</a>
+<a href="#location">Visit Us</a>
+</div>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+const toggle=document.querySelector(".menu-toggle");
+const links=document.querySelector(".nav-links");
+
+toggle.addEventListener("click",()=>{
+if(links.classList.contains("open")){
+links.classList.remove("open");
+links.removeAttribute("style");
+return;
+}
+
+links.classList.add("open");
+links.style.display="flex";
+links.style.position="absolute";
+links.style.top="70px";
+links.style.left="14px";
+links.style.right="14px";
+links.style.flexDirection="column";
+links.style.background="#183526";
+links.style.padding="24px";
+links.style.gap="20px";
+links.style.borderRadius="4px";
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener("click",e=>{
+const target=document.querySelector(a.getAttribute("href"));
+if(target){
+e.preventDefault();
+target.scrollIntoView({behavior:"smooth"});
+if(links.classList.contains("open")){
+links.classList.remove("open");
+links.removeAttribute("style");
+}
+}
+});
+});
+</script>
+
+</body>
+</html>
